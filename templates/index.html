@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Productivity Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+<main class="container">
+    <header class="header">
+        <div>
+            <p class="eyebrow">DAILY OVERVIEW</p>
+            <h1>Smart Productivity Monitor</h1>
+            <p class="subtitle">Understand how your computer time is being used.</p>
+        </div>
+        <div class="header-actions">
+            <span id="status" class="status">Connecting…</span>
+            <button id="theme-button" class="secondary-button" type="button">🌙 Dark mode</button>
+        </div>
+    </header>
+
+    <section class="summary">
+        <article class="card">
+            <p class="card-label">Total computer time</p>
+            <p id="total-time" class="metric">0s</p>
+        </article>
+        <article class="card">
+            <p class="card-label">Productive app time</p>
+            <p id="productive-time" class="metric">0s</p>
+        </article>
+        <article class="card">
+            <p class="card-label">Productivity score</p>
+            <p id="productivity-score" class="metric">0%</p>
+        </article>
+    </section>
+
+    <section class="grid-two">
+        <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Today's productivity</h2>
+                    <p class="subtitle">Productive time compared with other tracked time</p>
+                </div>
+            </div>
+            <div class="donut-wrap">
+                <div id="productivity-donut" class="donut">
+                    <div class="donut-center">
+                        <strong id="donut-percent">0%</strong>
+                        <span>productive</span>
+                    </div>
+                </div>
+                <div class="legend">
+                    <span><i class="dot productive-dot"></i> Productive</span>
+                    <span><i class="dot other-dot"></i> Other tracked apps</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Application usage</h2>
+                    <p class="subtitle">Today's tracked foreground applications</p>
+                </div>
+                <button id="refresh-button" type="button">Refresh</button>
+            </div>
+            <div id="app-chart" class="app-chart">
+                <p class="empty">Loading applications…</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Weekly activity</h2>
+                <p class="subtitle">Total tracked time over the last seven days</p>
+            </div>
+            <button id="weekly-csv-button" class="secondary-button" type="button">Export weekly CSV</button>
+        </div>
+        <div id="weekly-chart" class="weekly-chart">
+            <p class="empty">Loading weekly report…</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Detailed application report</h2>
+                <p class="subtitle">Today's usage by application</p>
+            </div>
+            <button id="daily-csv-button" class="secondary-button" type="button">Export daily CSV</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Application</th><th>Time used</th></tr></thead>
+                <tbody id="usage-table">
+                    <tr><td colspan="2" class="empty">Loading usage…</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p id="error-message" class="error" role="status"></p>
+    </section>
+
+    <p class="footer-note">
+        Local tracking only: this app records foreground application names and usage time.
+        It does not record keystrokes, screenshots, window text, or website contents.
+    </p>
+</main>
+</body>
+</html>
